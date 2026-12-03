@@ -93,6 +93,19 @@ export const RESUME = {
 		],
 		experience: [
 			{
+				id: "itoll",
+				company: "iToll",
+				role: "Web Engineer",
+				dateLabel: "Sep 2026 - Present",
+				startDate: "2026-09",
+				location: "Tehran, Iran",
+				context:
+					"Iran's vehicle-services platform: traffic plan, tolls and fines, insurance, inspection, and maintenance in one product, serving more than a million users.",
+				highlights: [
+					"Build and maintain iToll's web surfaces inside a Next.js and React codebase shared with the company's vehicle-services products.",
+				],
+			},
+			{
 				id: "climic",
 				company: "Climic",
 				role: "Frontend Engineer",

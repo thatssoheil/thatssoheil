@@ -27,6 +27,7 @@ const experienceBlock = (id) => {
 
 const required = [
 	"Frontend Engineer",
+	"iToll",
 	"Climic",
 	"MCI (Hamrah-e Avval)",
 	"Xperix",
