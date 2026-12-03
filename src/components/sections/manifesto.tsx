@@ -1,7 +1,8 @@
 import type { SectionId } from "@/lib/constants";
 import { MANIFESTO } from "@/data/manifesto";
 import { SectionPanel } from "@/components/sections/section-panel";
-import { Separator, textRole, typeRole } from "@/components/ui";
+import { textRole, typeRole } from "@/components/ui/typography";
+
 export function ManifestoSection() {
 	return (
 		<SectionPanel
@@ -18,8 +19,13 @@ export function ManifestoSection() {
 						key={p.label}
 						className="relative grid gap-3 pt-6 first:pt-0 sm:grid-cols-[8.75rem_minmax(0,1fr)]"
 					>
-						{index > 0 ? <Separator className="absolute inset-x-0 top-0" aria-hidden="true" /> : null}
-						<p className={`whitespace-nowrap pt-[0.35em] text-kumo-default opacity-70 ${typeRole.manifestoEntryLabel}`}>
+						{index > 0 ? (
+							<span
+								aria-hidden="true"
+								className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(to_right,transparent,var(--alpha-300),transparent)]"
+							/>
+						) : null}
+						<p className={`whitespace-nowrap pt-[0.35em] text-text-faint ${typeRole.manifestoEntryLabel}`}>
 							{p.label}
 						</p>
 						<p className={`text-left text-base leading-relaxed sm:text-lg ${textRole.muted}`}>
