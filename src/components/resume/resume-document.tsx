@@ -51,7 +51,7 @@ export function ResumeDocument() {
 				</div>
 			</section>
 
-			<section id="project" className={`${styles.section} ${styles.projectSection}`}>
+			<section id="project" className={styles.section}>
 				<SectionHeading>Projects</SectionHeading>
 				<article className={styles.project}>
 					<h3><Link href={sections.project.href} target="_blank">{sections.project.name}</Link></h3>
