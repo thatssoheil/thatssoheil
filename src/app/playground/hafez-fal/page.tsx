@@ -3,7 +3,6 @@ import { PlaygroundShell } from "@/components/playground/playground-shell";
 import { SectionHeading } from "@/components/playground/section-heading";
 import { HafezFal } from "@/components/playground/hafez-fal";
 import { getHafezData, getHafezFallbackSet } from "@/lib/playground/hafez-source";
-import { Link } from "@/components/ui";
 
 // The page renders per request: the first draw comes live from Ganjoor (with
 // a per-isolate cache in the source module) and is never baked into the build.
@@ -34,7 +33,7 @@ export default async function HafezFalPage() {
 
 			<section aria-label="Method and sources">
 				<SectionHeading label="Method and sources" />
-				<div className="flex max-w-2xl flex-col gap-3 text-body-sm text-kumo-default opacity-70">
+				<div className="flex max-w-2xl flex-col gap-3 text-copy-13 text-text-faint">
 					<p>
 						Ganjoor draws a random ghazal from Hafez. The page adds no interpretation or advice.
 					</p>
@@ -46,14 +45,14 @@ export default async function HafezFalPage() {
 					</p>
 					<p>
 						Data:{" "}
-						<Link
+						<a
 							href="https://api.ganjoor.net"
 							target="_blank"
 							rel="noreferrer"
-							className="text-kumo-link transition-opacity hover:opacity-75"
+							className="text-brand transition-opacity hover:opacity-75"
 						>
 							Ganjoor&apos;s fal API
-						</Link>{" "}
+						</a>{" "}
 						(keyless and public; the classical text is in the public domain). Draws are one
 						request each, and the first draw is cached for about a minute per running instance.
 						Attribution: &quot;Text from Ganjoor&quot;, with a link to the ghazal.

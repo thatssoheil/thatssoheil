@@ -21,25 +21,39 @@ assert.equal(
 );
 const themeBootstrap = bootstrapMatches[0][1];
 
-function runThemeBootstrap({ systemDark = false, storedValue = null, storageFailure = null }) {
-  const attributes = new Map();
+// The production design system schedules the theme by local hour
+// (light 07:00-18:00) with a 24 hour manual override kept in localStorage.
+const OVERRIDE_KEY = "thatssoheil-theme-override";
+
+function runThemeBootstrap({ hour = 12, storedValue = null, storageFailure = null }) {
+  const classes = new Set();
   const rootStyle = {
     colorScheme: "",
     setProperty() {},
   };
   const root = {
-    classList: { add() {} },
+    classList: {
+      add(name) {
+        classes.add(name);
+      },
+      toggle(name, force) {
+        if (force) classes.add(name);
+        else classes.delete(name);
+      },
+    },
     setAttribute(name, value) {
       attributes.set(name, value);
     },
     style: rootStyle,
   };
-  const document = { documentElement: root };
+  const attributes = new Map();
+  const document = { documentElement: root, head: { appendChild() {}, removeChild() {} } };
   const localStorage = {
-    getItem() {
-      if (storageFailure) throw storageFailure;
-      return storedValue;
+    getItem(key) {
+      if (storageFailure instanceof Error) throw storageFailure;
+      return key === OVERRIDE_KEY ? storedValue : null;
     },
+    setItem() {},
     removeItem() {},
   };
   const window = {
@@ -47,70 +61,84 @@ function runThemeBootstrap({ systemDark = false, storedValue = null, storageFail
       if (storageFailure === "getter") throw new Error("storage unavailable");
       return localStorage;
     },
-    matchMedia(query) {
-      return {
-        matches:
-          query === "(prefers-color-scheme: dark)"
-            ? systemDark
-            : false,
-      };
+    matchMedia() {
+      return { matches: false };
     },
     innerWidth: 1280,
     innerHeight: 800,
     addEventListener() {},
   };
   const history = { scrollRestoration: "auto" };
+  const fixed = new Date(2026, 11, 3, hour, 0, 0).getTime();
+  class FixedDate extends Date {
+    constructor(...args) {
+      if (args.length === 0) super(fixed);
+      else super(...args);
+    }
+    static now() {
+      return fixed;
+    }
+  }
 
-  vm.runInNewContext(themeBootstrap, { document, window, history }, { timeout: 1000 });
-  return attributes.get("data-mode");
+  vm.runInNewContext(
+    themeBootstrap,
+    { document, window, history, Date: FixedDate },
+    { timeout: 1000 },
+  );
+  return { dark: classes.has("dark"), colorScheme: rootStyle.colorScheme };
 }
 
-test("real layout bootstrap follows system preference when no override exists", async (t) => {
-  await t.test("system light", () => {
-    assert.equal(runThemeBootstrap({ systemDark: false }), "light");
+test("real layout bootstrap follows the day/night schedule", async (t) => {
+  await t.test("daytime resolves light", () => {
+    const result = runThemeBootstrap({ hour: 12 });
+    assert.equal(result.dark, false);
+    assert.equal(result.colorScheme, "light");
   });
-  await t.test("system dark", () => {
-    assert.equal(runThemeBootstrap({ systemDark: true }), "dark");
-  });
-});
-
-test("real layout bootstrap lets a manual override win over system preference", async (t) => {
-  await t.test("manual light overrides system dark", () => {
-    assert.equal(
-      runThemeBootstrap({ systemDark: true, storedValue: '{"theme":"light"}' }),
-      "light",
-    );
-  });
-  await t.test("manual dark overrides system light", () => {
-    assert.equal(
-      runThemeBootstrap({ systemDark: false, storedValue: '{"theme":"dark"}' }),
-      "dark",
-    );
+  await t.test("night resolves dark", () => {
+    const result = runThemeBootstrap({ hour: 23 });
+    assert.equal(result.dark, true);
+    assert.equal(result.colorScheme, "dark");
   });
 });
 
-test("real layout bootstrap tolerates the legacy expiresAt record", () => {
-  assert.equal(
-    runThemeBootstrap({
-      systemDark: false,
-      storedValue: '{"theme":"dark","expiresAt":0}',
-    }),
-    "dark",
-  );
+test("real layout bootstrap lets a live manual override win over the schedule", async (t) => {
+  // A far-future expiry keeps the override live regardless of the fixed test clock.
+  const later = 4102444800000;
+  await t.test("override light wins at night", () => {
+    const result = runThemeBootstrap({
+      hour: 23,
+      storedValue: JSON.stringify({ theme: "light", expiresAt: later }),
+    });
+    assert.equal(result.dark, false);
+  });
+  await t.test("override dark wins during the day", () => {
+    const result = runThemeBootstrap({
+      hour: 12,
+      storedValue: JSON.stringify({ theme: "dark", expiresAt: later }),
+    });
+    assert.equal(result.dark, true);
+  });
 });
 
-test("real layout bootstrap falls back to system preference when storage fails", async (t) => {
+test("real layout bootstrap ignores an expired override record", () => {
+  const result = runThemeBootstrap({
+    hour: 12,
+    storedValue: JSON.stringify({ theme: "dark", expiresAt: 0 }),
+  });
+  assert.equal(result.dark, false);
+});
+
+test("real layout bootstrap falls back to the schedule when storage fails", async (t) => {
   await t.test("getItem throws", () => {
-    assert.equal(
-      runThemeBootstrap({ systemDark: true, storageFailure: new Error("blocked") }),
-      "dark",
-    );
+    const result = runThemeBootstrap({
+      hour: 23,
+      storageFailure: new Error("blocked"),
+    });
+    assert.equal(result.dark, true);
   });
   await t.test("localStorage getter throws", () => {
-    assert.equal(
-      runThemeBootstrap({ systemDark: false, storageFailure: "getter" }),
-      "light",
-    );
+    const result = runThemeBootstrap({ hour: 12, storageFailure: "getter" });
+    assert.equal(result.dark, false);
   });
 });
 

@@ -1,9 +1,15 @@
-// Import the shared design-system surface from this barrel in product code.
+// The design-system primitive surface. Product code imports primitives from here so
+// "the system" (ui/*) has a clear edge vs. feature components (audit risk #3).
 export { Button, buttonVariants } from "./button";
 export { Badge, badgeVariants } from "./badge";
-export { Input, inputClassName } from "./input";
-export { LayerCard } from "./layer-card";
-export { Link, linkVariants } from "./link";
+export {
+	Card,
+	CardHeader,
+	CardFooter,
+	CardTitle,
+	CardAction,
+	CardDescription,
+	CardContent,
+} from "./card";
 export { Separator } from "./separator";
-export { Surface, surfaceLayer, surfaceRole, type SurfaceLayer } from "./surface";
-export { textRole, typeRole } from "./typography";
+export { Surface, surfaceVariants } from "./surface";

@@ -1,7 +1,7 @@
 "use client";
 
-import { DownloadSimple } from "@phosphor-icons/react/ssr";
-import { Button, Surface } from "@/components/ui";
+import { Download } from "lucide-react";
+import { Surface } from "@/components/ui/surface";
 import styles from "./resume.module.css";
 
 export function ExportControls() {
@@ -14,17 +14,18 @@ export function ExportControls() {
 
 	return (
 		<Surface
-			layer="elevated"
-			className={`${styles.toolbar} rounded-lg shadow-xs ring ring-kumo-line`}
+			variant="panel"
+			radius="lg"
+			className={styles.toolbar}
 			aria-label="Résumé actions"
 		>
-			<p className={styles.instructions}>
-				Choose “Save as PDF” and disable “Headers and footers” in the native print dialog.
-			</p>
-			<Button type="button" variant="primary" size="sm" onClick={handleExport}>
-				<DownloadSimple aria-hidden="true" weight="regular" />
+			<div>
+				<span>Choose “Save as PDF” and disable “Headers and footers” in the native print dialog.</span>
+			</div>
+			<button type="button" onClick={handleExport}>
+				<Download aria-hidden="true" size={16} />
 				Export PDF
-			</Button>
+			</button>
 		</Surface>
 	);
 }
