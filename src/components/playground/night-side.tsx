@@ -235,8 +235,8 @@ export function NightSide() {
 	return (
 		<div className="rounded-xl border border-border bg-card px-4 py-5 sm:px-6">
 			<div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-				<span className="text-label-12 tracking-[0.14em] uppercase  text-kumo-default opacity-70">Day and night now</span>
-				<span className="text-label-12-mono text-kumo-default opacity-70">
+				<span className="text-label-12 tracking-[0.14em] uppercase text-text-faint">Day and night now</span>
+				<span className="text-label-12-mono text-text-faint">
 					{asOfUtc === null ? "computing" : `${asOfUtc} UTC`}
 				</span>
 			</div>

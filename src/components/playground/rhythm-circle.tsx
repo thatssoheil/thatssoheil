@@ -273,8 +273,8 @@ export function RhythmCircle() {
 	return (
 		<div className="rounded-xl border border-border bg-card px-4 py-5 sm:px-6">
 			<div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-				<span className="text-label-12 tracking-[0.14em] uppercase  text-kumo-default opacity-70">Rhythm controls: set steps and pulses</span>
-				<span role="status" aria-live="polite" className="text-label-12-mono text-kumo-default opacity-70">
+				<span className="text-label-12 tracking-[0.14em] uppercase text-text-faint">Rhythm controls: set steps and pulses</span>
+				<span role="status" aria-live="polite" className="text-label-12-mono text-text-faint">
 					{stateLine}
 				</span>
 			</div>

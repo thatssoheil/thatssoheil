@@ -95,7 +95,7 @@ export default function MacroNotesPage() {
 					</p>
 					<p>
 						The code, input data, and backtests are public:{" "}
-						<Link
+						<a
 							href={REPO_URL}
 							target="_blank"
 							rel="noreferrer"
