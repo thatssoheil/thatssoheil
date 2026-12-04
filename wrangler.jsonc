@@ -51,18 +51,24 @@
 	// this state instead of reverting to defaults.
 	"workers_dev": false,
 	"preview_urls": true,
-	// Apex custom domain: production, and the preview domain too. A custom-domain
-	// preview is always served at <preview-name>.<custom-domain>, so hosting
-	// previews on the apex is what puts the dev branch on dev.thatssoheil.website
-	// with no extra label. Enabling this creates a *.thatssoheil.website wildcard
-	// for preview dispatch; every subdomain of the zone keeps its own DNS record
-	// (agent and the tunnels, the doors) and each one is checked after a route
-	// change. If a subdomain ever answers from this Worker instead of its own
-	// record, set previews_enabled back to false - the wildcard goes with it.
+	// Apex custom domain: production only. previews_enabled is intentionally
+	// false on the apex: custom-domain previews there add a *.thatssoheil.website
+	// wildcard whose dispatch claims every subdomain of the zone. Verified on
+	// 2026-12-04: with it on, agent, ovpn, stream and the s* hosts answered from
+	// this Worker (x-preview-user-error 404) instead of their own records. Branch
+	// previews are served on the dedicated preview hostname below.
 	"routes": [
 		{
 			"pattern": "thatssoheil.website",
 			"custom_domain": true,
+			"previews_enabled": false
+		},
+		// Dedicated preview hostname: previews are served at
+		// <preview-name>.dev.thatssoheil.website. Declared so deploys keep it.
+		{
+			"pattern": "dev.thatssoheil.website",
+			"custom_domain": true,
+			"enabled": false,
 			"previews_enabled": true
 		}
 	],
