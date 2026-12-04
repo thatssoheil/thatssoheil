@@ -34,6 +34,6 @@ Email first. Catch me on X. Everything else, eventually.
 
 The projects use live data and explain how each works.
 
-- [Tokenized assets tracker](https://dev.dev.thatssoheil.website/playground/rwa): the real-world-asset sector as it actually trades, refreshed about every 30 minutes.
-- [BTC and ETH macro notes](https://dev.dev.thatssoheil.website/playground/macro): a weekly regime read from a backtested macro model.
+- [Tokenized assets tracker](https://dev.preview.thatssoheil.website/playground/rwa): the real-world-asset sector as it actually trades, refreshed about every 30 minutes.
+- [BTC and ETH macro notes](https://dev.preview.thatssoheil.website/playground/macro): a weekly regime read from a backtested macro model.
 

@@ -148,9 +148,9 @@ const hostCases = [
   ["production apex with HTTPS port", "thatssoheil.website:443", true],
   ["production www with alternate port", "WWW.THATSSOHEIL.WEBSITE:8443", true],
   ["case-insensitive production host", "THATSSOHEIL.WEBSITE", true],
-  ["canonical branch preview", "dev.dev.thatssoheil.website", false],
-  ["nested branch preview", "feature.dev.thatssoheil.website", false],
-  ["bare dev alias", "dev.thatssoheil.website", false],
+  ["canonical branch preview", "dev.preview.thatssoheil.website", false],
+  ["nested branch preview", "feature.preview.thatssoheil.website", false],
+  ["bare preview alias", "preview.thatssoheil.website", false],
   ["workers.dev preview", "dev-thatssoheil.nodeontop.workers.dev", false],
   ["arbitrary workers.dev host", "preview.workers.dev", false],
   ["empty host", "", false],
@@ -184,7 +184,7 @@ const expectedSecurityHeaders = {
 test("middleware response includes the five exact security headers and host policy", async (t) => {
   const cases = [
     { label: "production", host: "thatssoheil.website", noindex: false },
-    { label: "branch preview", host: "dev.dev.thatssoheil.website", noindex: true },
+    { label: "branch preview", host: "dev.preview.thatssoheil.website", noindex: true },
     { label: "workers.dev preview", host: "preview.workers.dev", noindex: true },
   ];
 
@@ -204,26 +204,26 @@ test("middleware response includes the five exact security headers and host poli
 
 test("middleware classifies the raw Host header, not nextUrl.hostname", () => {
   const response = middleware(
-    makeRequest("dev.dev.thatssoheil.website", "thatssoheil.website"),
+    makeRequest("dev.preview.thatssoheil.website", "thatssoheil.website"),
   );
   assert.equal(response.headers.get("X-Robots-Tag"), "noindex, nofollow");
 
   // A caller able to supply a production-looking Host is classified as production.
   // This is host normalization, not an origin-authentication boundary.
   const spoofedProductionHost = middleware(
-    makeRequest("thatssoheil.website", "dev.dev.thatssoheil.website"),
+    makeRequest("thatssoheil.website", "dev.preview.thatssoheil.website"),
   );
   assert.equal(spoofedProductionHost.headers.get("X-Robots-Tag"), null);
 });
 
 test("bare dev Host with a port redirects to the canonical HTTPS preview", () => {
   const response = middleware(
-    makeRequest("dev.thatssoheil.website:8080", "dev.thatssoheil.website:8080"),
+    makeRequest("preview.thatssoheil.website:8080", "preview.thatssoheil.website:8080"),
   );
   assert.equal(response.status, 307);
   assert.equal(
     response.headers.get("Location"),
-    "https://dev.dev.thatssoheil.website/path?from=test",
+    "https://dev.preview.thatssoheil.website/path?from=test",
   );
   // This branch returns before the normal response policy; the canonical preview
   // response itself is covered above.
