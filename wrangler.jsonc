@@ -64,9 +64,10 @@
 			"previews_enabled": false
 		},
 		// Dedicated preview hostname: previews are served at
-		// <preview-name>.dev.thatssoheil.website. Declared so deploys keep it.
+		// <preview-name>.preview.thatssoheil.website, so the dev branch reads
+		// dev.preview.thatssoheil.website. Declared so deploys keep it.
 		{
-			"pattern": "dev.thatssoheil.website",
+			"pattern": "preview.thatssoheil.website",
 			"custom_domain": true,
 			"enabled": false,
 			"previews_enabled": true

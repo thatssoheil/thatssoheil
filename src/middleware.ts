@@ -5,8 +5,8 @@ import type { NextRequest } from "next/server";
 //
 // Production lives on thatssoheil.website and must stay indexable. Every
 // other host that can serve this app - branch previews
-// (<branch>.dev.thatssoheil.website), workers.dev previews, the bare
-// dev.thatssoheil.website host, local dev servers - is unreleased or
+// (<branch>.preview.thatssoheil.website), workers.dev previews, the bare
+// preview.thatssoheil.website host, local dev servers - is unreleased or
 // duplicate content and must never be indexed.
 //
 // - Non-production hosts get `X-Robots-Tag: noindex, nofollow` on every
@@ -27,8 +27,8 @@ import type { NextRequest } from "next/server";
 // the middleware convention until OpenNext supports Node proxies.
 
 const PROD_HOSTS = new Set(["thatssoheil.website", "www.thatssoheil.website"]);
-const BARE_DEV_HOST = "dev.thatssoheil.website";
-const CANONICAL_PREVIEW_HOST = "dev.dev.thatssoheil.website";
+const BARE_DEV_HOST = "preview.thatssoheil.website";
+const CANONICAL_PREVIEW_HOST = "dev.preview.thatssoheil.website";
 
 export function middleware(request: NextRequest) {
 	const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
