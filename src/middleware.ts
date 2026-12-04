@@ -5,8 +5,8 @@ import type { NextRequest } from "next/server";
 //
 // Production lives on thatssoheil.website and must stay indexable. Every
 // other host that can serve this app - branch previews
-// (<branch>.dev.thatssoheil.website), workers.dev previews, the bare
-// dev.thatssoheil.website host, local dev servers - is unreleased or
+// (<branch>.preview.thatssoheil.website), workers.dev previews, the bare
+// preview.thatssoheil.website host, local dev servers - is unreleased or
 // duplicate content and must never be indexed.
 //
 // - Matched non-production app responses get `X-Robots-Tag: noindex, nofollow`.
@@ -28,8 +28,8 @@ import type { NextRequest } from "next/server";
 // the middleware convention until OpenNext supports Node proxies.
 
 const PROD_HOSTS = new Set(["thatssoheil.website", "www.thatssoheil.website"]);
-const BARE_DEV_HOST = "dev.thatssoheil.website";
-const CANONICAL_PREVIEW_HOST = "dev.dev.thatssoheil.website";
+const BARE_DEV_HOST = "preview.thatssoheil.website";
+const CANONICAL_PREVIEW_HOST = "dev.preview.thatssoheil.website";
 
 // Pragmatic baseline: inline scripts remain allowed for Next.js streaming and
 // the theme bootstrap. Do not add a hash or nonce here; browsers would ignore
