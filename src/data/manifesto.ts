@@ -1,25 +1,13 @@
-// ─── Manifesto Data ───
-// Edit this file to update the Manifesto section content.
-// Voice: plain, grounded English. Direct, sharp, confident. No corporate fluff.
-// No mechanical metaphors ("logic loops", "operating system", "codeblocks").
-
-export interface ManifestoParagraph {
-	label: string;
-	body: string;
-}
+import { LOCATION } from "@/lib/constants";
 
 export const MANIFESTO = {
-	label: "About",
-	heading: "Manifesto",
-	subheading: "Frontend Engineer and Product Curator",
+	label: LOCATION,
+	heading: "About me",
+	subheading: "I’m Soheil, a web engineer at iToll. I’ve been building software since 2019.",
 	paragraphs: [
-		{
-			label: "On curation",
-			body: "I stopped chasing perfection a while ago. Reality moves too fast for finished work. What I do instead is curate: choose what stays, cut what doesn't hold up, and build from the pieces that survive. A product isn't great because it has everything. It's great because someone decided what to leave out.",
-		},
-		{
-			label: "On working",
-			body: "I'd rather show you the thing than argue about the thing. If an idea matters, I'll build a small working version of it before the next meeting. If it doesn't survive contact with the real product, I'll remove it without ceremony. I let a working version make the case.",
-		},
-	] satisfies readonly ManifestoParagraph[],
+		"My first job was writing backend code to keep hotel availability in sync with travel agencies. I got into frontend through WordPress projects and later built email and print templates for real estate agents.",
+		"At MCI, I built the web interface for Daani, a search engine for children. Later, at Climic, I was the only frontend engineer on a team building software for doctors.",
+		"Displaying a list of 50 patients could take more than a hundred requests. I changed the way we fetched the list so the browser only asked for a patient’s history when a doctor opened their record. Two or three requests were enough for the list itself.",
+		"These days I’m building tools that help me review a change against the original request. I want coding agents to catch more of the mistakes I know how to describe, so I can spend more time using the product and deciding what’s worth keeping.",
+	],
 } as const;

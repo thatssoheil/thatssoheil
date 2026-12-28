@@ -14,5 +14,4 @@ export const typeRole = {
 	chatStatus: "font-sans text-[0.8rem] tracking-wide",
 	chatAction: "font-sans text-[0.7rem] tracking-wide",
 	chatStarter: "font-sans text-[0.72rem] tracking-wide",
-	manifestoEntryLabel: "font-sans text-[11px] tracking-[0.16em] uppercase",
 } as const;

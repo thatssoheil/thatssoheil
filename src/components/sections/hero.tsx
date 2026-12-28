@@ -2,15 +2,13 @@
 
 import { type SectionId, TAGLINE } from "@/lib/constants";
 
-const MOTTO_REST = TAGLINE.replace(/^Coding\s+/, "");
-
 // ─── Scroll cue — a static signal hairline (no drip) ───
 
 function ScrollCue() {
 	return (
 		<div
 			aria-hidden="true"
-			className="pointer-events-none absolute inset-x-0 bottom-10 z-10 mx-auto flex h-12 w-11 items-center justify-center"
+			className="pointer-events-none absolute inset-x-0 bottom-10 z-10 mx-auto flex h-12 w-11 items-center justify-center [@media(max-height:600px)]:hidden"
 		>
 			<span className="block h-8 w-px bg-foreground/20" />
 		</div>
@@ -25,7 +23,7 @@ export function HeroSection() {
 			id={"hero" satisfies SectionId}
 			// `overflow-x-clip` keeps the ambient plane from bleeding sideways (no
 			// horizontal scrollbar).
-			className="relative h-stable-screen w-full overflow-x-clip"
+			className="relative h-stable-screen min-h-80 w-full overflow-x-clip"
 			aria-label="Hero"
 		>
 			<div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
@@ -45,23 +43,17 @@ export function HeroSection() {
 
 					{/* The name — static, SSR-safe. */}
 					<h1 className="mt-6 text-foreground">
-						<span className="relative left-1/2 flex w-screen -translate-x-1/2 flex-col gap-1 text-[26vw] font-light leading-[0.78] sm:hidden font-sans">
+						<span className="relative left-1/2 flex w-screen -translate-x-1/2 flex-col gap-1 text-[26vw] font-light leading-[0.78] sm:hidden font-sans [@media(max-height:600px)]:hidden">
 							<span className="block w-full">Soheil</span>
 							<span className="block w-full">Fakour</span>
 						</span>
-						<span className="hidden whitespace-nowrap font-light leading-[0.95] text-[length:clamp(2.35rem,10.8vw,10.8rem)] sm:block font-sans">
+						<span className="hidden whitespace-nowrap font-light leading-[0.95] text-[length:clamp(2.35rem,10.8vw,10.8rem)] sm:block font-sans [@media(max-height:600px)]:block [@media(max-height:600px)]:text-[min(10.8vw,5rem)]">
 							Soheil Fakour
 						</span>
 					</h1>
-
 				</div>
-
-				{/* Motto — the tagline's leading word toggles in place. */}
-				<p
-					className="pointer-events-none absolute inset-x-6 bottom-28 mx-auto whitespace-nowrap text-center font-sans text-[clamp(0.5rem,2.6vw,0.875rem)] font-medium leading-none tracking-[0.22em] text-text-faint uppercase sm:font-normal sm:tracking-[0.3em]"
-				>
-					<span className="motto-ai-word inline-block">Coding</span>{" "}
-					<span>{MOTTO_REST.toUpperCase()}</span>
+				<p className="mt-8 max-w-[26ch] text-balance font-sans text-base font-light leading-relaxed text-text-muted sm:max-w-none sm:text-lg [@media(max-height:600px)]:mt-4">
+					{TAGLINE}
 				</p>
 			</div>
 
