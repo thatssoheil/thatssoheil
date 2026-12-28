@@ -4,13 +4,13 @@
 
 *An abundance of capability, governed by an economy of taste.*
 
-I'm a frontend engineer. I work on the details people notice when software gets them wrong, like what disappears when you reject an edit.
+Frontend Engineer × Product Curator
 
 ## Field note: what should “reject” undo?
 
 In [Plate](https://github.com/udecode/plate/pull/5477), a suggestion could insert text and an inline element together. Rejecting it sometimes kept the element and deleted the next piece of the author's original text.
 
-The editor remembered **where** the element was. Removing the inserted text changed that address. My fix matched **what** belonged to the suggestion instead. [See the fix I co-authored for Plate 53.](https://github.com/udecode/plate/pull/5481)
+The editor remembered **where** the element was. Removing the inserted text changed that address. My fix matched **what** belonged to the suggestion instead. The maintainer carried it into [Plate 53 with co-authorship credit](https://github.com/udecode/plate/pull/5481).
 
 That's the kind of check I want a coding agent to learn: **after you undo a suggestion, is the author's work still intact?**
 
