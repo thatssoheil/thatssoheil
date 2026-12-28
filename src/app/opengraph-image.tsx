@@ -199,8 +199,6 @@ export default async function OpengraphImage() {
 							alignItems: "center",
 							fontSize: 24,
 							color: "rgba(245,247,251,0.62)",
-							letterSpacing: "0.1em",
-							textTransform: "uppercase",
 							marginTop: 30,
 						}}
 					>

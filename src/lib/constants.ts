@@ -9,7 +9,7 @@ export const ROLE = "Frontend Engineer × Product Curator";
 /** Role, prose form — for meta descriptions, schema.org jobTitle, alt text. */
 export const ROLE_PROSE = "Frontend Engineer and Product Curator";
 /** The motto, canonical casing (sentence case). */
-export const TAGLINE = "Coding vision into existence";
+export const TAGLINE = "I build software and the systems that build software.";
 /** X / Twitter handle — display casing for social cards and metadata. */
 export const X_HANDLE = "@thatssoheil";
 
@@ -19,11 +19,10 @@ export const SITE = {
 	name: "Soheil Fakour",
 	title: `Soheil Fakour - ${TAGLINE}`,
 	description:
-		"Soheil Fakour is a frontend engineer and product curator in Tehran, building product interfaces with React, Next.js, TypeScript, and Cloudflare.",
+		"Soheil Fakour is a frontend engineer and product curator in Tehran. He builds interfaces and tools for testing and reviewing the work of coding agents.",
 	url: "https://thatssoheil.website",
 	ogImage: "/opengraph-image",
-	ogImageAlt:
-		"Soheil Fakour, frontend engineer and product curator, coding vision into existence.",
+	ogImageAlt: `Soheil Fakour, ${ROLE_PROSE}. ${TAGLINE}`,
 } as const;
 
 /** All navigable sections — order matters for scroll tracking and homepage render order. */

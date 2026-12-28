@@ -1,15 +1,15 @@
+import { ROLE_PROSE, TAGLINE } from "@/lib/constants";
 import { isProductionHost } from "@/middleware";
 
 const LLMS_CONTENT = `# Soheil Fakour
 
-> Frontend Engineer and Product Curator. Coding vision into existence.
+> ${ROLE_PROSE}. ${TAGLINE}
 
 Canonical site: https://thatssoheil.website/
 
 Soheil Fakour builds product interfaces with TypeScript,
-React, Next.js, Tailwind, GSAP, and Cloudflare Workers. His work sits between
-frontend engineering and product curation. He builds small prototypes, refines
-interaction details, and removes ideas that fail in the product.
+React, Next.js, Tailwind, and Cloudflare Workers. He also builds tools to give coding agents
+scoped tasks and to review their work against product requirements and codebase conventions.
 
 ## Site pages
 

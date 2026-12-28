@@ -36,7 +36,7 @@ export function PersonJsonLd() {
 				name: SITE.name,
 				url: SITE.url,
 				jobTitle: ROLE_PROSE,
-				description: `${SITE.description} ${TAGLINE}.`,
+				description: `${SITE.description} ${TAGLINE}`,
 				sameAs: SOCIALS.map((s) => s.href),
 				image: `${SITE.url}${SITE.ogImage}`,
 				mainEntityOfPage: { "@id": `${SITE.url}/#profile` },

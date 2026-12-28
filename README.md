@@ -1,34 +1,34 @@
 # Soheil Fakour
 
-**Coding vision into existence**
+**I build software and the systems that build software.**
 
-Frontend Engineer × Product Curator
+*An abundance of capability, governed by an economy of taste.*
 
----
+I'm a frontend engineer. I work on the details people notice when software gets them wrong, like what disappears when you reject an edit.
 
-## Manifesto
+## Field note: what should “reject” undo?
 
-Frontend Engineer and Product Curator
+In [Plate](https://github.com/udecode/plate/pull/5477), a suggestion could insert text and an inline element together. Rejecting it sometimes kept the element and deleted the next piece of the author's original text.
 
-### On curation
+The editor remembered **where** the element was. Removing the inserted text changed that address. My fix matched **what** belonged to the suggestion instead. [See the fix I co-authored for Plate 53.](https://github.com/udecode/plate/pull/5481)
 
-I stopped chasing perfection a while ago. Reality moves too fast for finished work. What I do instead is curate: choose what stays, cut what doesn't hold up, and build from the pieces that survive. A product isn't great because it has everything. It's great because someone decided what to leave out.
+That's the kind of check I want a coding agent to learn: **after you undo a suggestion, is the author's work still intact?**
 
-### On working
+## How I work
 
-I'd rather show you the thing than argue about the thing. If an idea matters, I'll build a small working version of it before the next meeting. If it doesn't survive contact with the real product, I'll remove it without ceremony. I let a working version make the case.
+I give agents a narrow task and a way to prove it worked. Then I separate two reviews: does the change fit the codebase, and does it solve the right problem? My favorite question comes last: *What did the code decide that nobody asked it to?*
 
-## Connect
+Two more fixes I contributed:
 
-Say hello.
+- [DuckDB](https://github.com/duckdb/duckdb/pull/25142): `list_sort` put 31 days before one month. I made it use the same interval rules as `ORDER BY`.
+- [Hermes Agent](https://github.com/NousResearch/hermes-agent/commit/1dc3edf627580945795497123724ca26159136b6): Refreshing one terminal could undo another's work. I changed the order so all terminals clear their shared glyph cache before any of them redraw.
 
-Email first. Catch me on X. Everything else, eventually.
+## Questions I build things to answer
 
-- **Email:** [soheil.fakour@gmail.com](mailto:soheil.fakour@gmail.com)
-- **GitHub:** [github.com/thatssoheil](https://github.com/thatssoheil)
-- **LinkedIn:** [linkedin.com/in/soheilfakour](https://linkedin.com/in/soheilfakour)
-- **X / Twitter:** [@Thatssoheil](https://x.com/Thatssoheil)
-- **Site:** [thatssoheil.website](https://thatssoheil.website)
+- [Music discovery](https://github.com/thatssoheil/spotify): What do my skips and replays say about my taste that my favorite genres miss?
+- [Market research](https://github.com/thatssoheil/crypto-macro-analysis): When a trading rule softens a crash, how much of the recovery does it miss?
+
+[Website](https://thatssoheil.website) · [Resume](https://thatssoheil.website/resume) · [Email](mailto:soheil.fakour@gmail.com) · [LinkedIn](https://linkedin.com/in/soheilfakour)
 
 ## Playground
 
@@ -36,4 +36,3 @@ The projects use live data and explain how each works.
 
 - [Tokenized assets tracker](https://dev.preview.thatssoheil.website/playground/rwa): the real-world-asset sector as it actually trades, refreshed about every 30 minutes.
 - [BTC and ETH macro notes](https://dev.preview.thatssoheil.website/playground/macro): a weekly regime read from a backtested macro model.
-

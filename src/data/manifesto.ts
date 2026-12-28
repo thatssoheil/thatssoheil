@@ -11,15 +11,19 @@ export interface ManifestoParagraph {
 export const MANIFESTO = {
 	label: "About",
 	heading: "Manifesto",
-	subheading: "Frontend Engineer and Product Curator",
+	subheading: "An abundance of capability, governed by an economy of taste.",
 	paragraphs: [
 		{
-			label: "On curation",
-			body: "I stopped chasing perfection a while ago. Reality moves too fast for finished work. What I do instead is curate: choose what stays, cut what doesn't hold up, and build from the pieces that survive. A product isn't great because it has everything. It's great because someone decided what to leave out.",
+			label: "On building",
+			body: "A button that says Undo makes a promise. I care about the shape of the button, but I care more about whether it leaves the rest of your work alone.",
 		},
 		{
-			label: "On working",
-			body: "I'd rather show you the thing than argue about the thing. If an idea matters, I'll build a small working version of it before the next meeting. If it doesn't survive contact with the real product, I'll remove it without ceremony. I let a working version make the case.",
+			label: "On systems",
+			body: "When I catch the same mistake twice, I want the next person to get it right without having to remember my review. Sometimes that takes a test. Sometimes it means changing the design so there's no wrong choice to make.",
+		},
+		{
+			label: "On curation",
+			body: "I like being able to build a working version of an idea before the next meeting. I like being able to throw it away just as much. The easier it gets to add something to a product, the better my reason for keeping it has to be.",
 		},
 	] satisfies readonly ManifestoParagraph[],
 } as const;
