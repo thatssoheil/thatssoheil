@@ -1,32 +1,23 @@
 # Soheil Fakour
 
-**I build software and the systems that build software.**
+I’m a frontend engineer at [iToll](https://itoll.com/) in Tehran. I work on the web app drivers use to pay tolls, check fines and renew insurance. iToll has [over eight million registered users](https://itoll.com/annual-report-of-itoll-1404) in Iran.
 
-*An abundance of capability, governed by an economy of taste.*
+Before iToll, I was the only frontend engineer on an eight-person team at [Climic](https://thatssoheil.website/resume). We built an app that drafts clinical notes from conversations between doctors and patients. I kept recordings in sync across browser tabs and made sure the doctor’s last edit was saved before sign-off.
 
-Frontend Engineer × Product Curator
+## What I’m building
 
-## Field note: what should “reject” undo?
+I build tools for reviewing code written by agents. Right now I’m working on the second pass. When an agent revises a patch, I want to see each review comment next to the change that addresses it and the evidence that it worked.
 
-In [Plate](https://github.com/udecode/plate/pull/5477), a suggestion could insert text and an inline element together. Rejecting it sometimes kept the element and deleted the next piece of the author's original text.
+I used [Libforge](https://github.com/thatssoheil/libforge) to build [schemaflint](https://github.com/thatssoheil/schemaflint), a small JSON Schema validator. An independent review caught a bug in the date check. It accepted February 30 because it matched `YYYY-MM-DD`. [The fix](https://github.com/thatssoheil/schemaflint/commit/8df9a1a8d4fdf8a45cd179f3982250eba815c87f) includes a regression test for that date.
 
-The editor remembered **where** the element was. Removing the inserted text changed that address. My fix matched **what** belonged to the suggestion instead. The maintainer carried it into [Plate 53 with co-authorship credit](https://github.com/udecode/plate/pull/5481).
+## Selected contributions
 
-That's the kind of check I want a coding agent to learn: **after you undo a suggestion, is the author's work still intact?**
+- [Hermes Agent](https://github.com/NousResearch/hermes-agent/commit/65e005d0e73ce00dd6337064c226d2bc5f0e7d33): Background agents can finish saving their transcripts after the parent session ends.
+- [OpenNext for Cloudflare](https://github.com/opennextjs/opennextjs-cloudflare/pull/1289): Clearing several cache tags at once no longer leaves readers with stale pages.
+- [Plate](https://github.com/udecode/plate/pull/5481): Co-authored the fix for an editor bug that could delete the author’s text when someone rejected a suggestion. [Original patch](https://github.com/udecode/plate/pull/5477).
+- [DuckDB](https://github.com/duckdb/duckdb/pull/25142): `list_sort` and `ORDER BY` now agree on how to compare time intervals.
 
-## How I work
-
-I give agents a narrow task and a way to prove it worked. Then I separate two reviews: does the change fit the codebase, and does it solve the right problem? My favorite question comes last: *What did the code decide that nobody asked it to?*
-
-Two more fixes I contributed:
-
-- [DuckDB](https://github.com/duckdb/duckdb/pull/25142): `list_sort` put 31 days before one month. I made it use the same interval rules as `ORDER BY`.
-- [Hermes Agent](https://github.com/NousResearch/hermes-agent/commit/1dc3edf627580945795497123724ca26159136b6): Refreshing one terminal could undo another's work. I changed the order so all terminals clear their shared glyph cache before any of them redraw.
-
-## Questions I build things to answer
-
-- [Music discovery](https://github.com/thatssoheil/spotify): What do my skips and replays say about my taste that my favorite genres miss?
-- [Market research](https://github.com/thatssoheil/crypto-macro-analysis): When a trading rule softens a crash, how much of the recovery does it miss?
+I also keep my [playlists under version control](https://github.com/thatssoheil/spotify). The [brief for Drift](https://github.com/thatssoheil/spotify/blob/6138f016d3855ba95d66bca5fd2c0d2adfaac65b/tools/lanes.json#L279) calls for “late-night horns, bowed strings, tape hiss”.
 
 [Website](https://thatssoheil.website) · [Resume](https://thatssoheil.website/resume) · [Email](mailto:soheil.fakour@gmail.com) · [LinkedIn](https://linkedin.com/in/soheilfakour)
 

@@ -7,14 +7,14 @@ const LLMS_CONTENT = `# Soheil Fakour
 
 Canonical site: https://thatssoheil.website/
 
-Soheil Fakour builds product interfaces with TypeScript,
-React, Next.js, Tailwind, and Cloudflare Workers. He also builds tools to give coding agents
-scoped tasks and to review their work against product requirements and codebase conventions.
+Soheil Fakour is a web engineer at iToll in Tehran. He previously built clinical
+software at Climic and worked on Daani, a search product for children at MCI.
+He also builds tools to review code written by agents and track follow-up changes.
 
 ## Site pages
 
 - Home: https://thatssoheil.website/
-- Manifesto: https://thatssoheil.website/#manifesto
+- About: https://thatssoheil.website/#manifesto
 - Connect: https://thatssoheil.website/#connect
 - Resume: https://thatssoheil.website/resume - detailed experience, skills, education, and project outcomes
 

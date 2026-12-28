@@ -19,7 +19,7 @@ export const SITE = {
 	name: "Soheil Fakour",
 	title: `Soheil Fakour - ${TAGLINE}`,
 	description:
-		"Soheil Fakour is a frontend engineer and product curator in Tehran. He builds interfaces and tools for testing and reviewing the work of coding agents.",
+		"Soheil Fakour is a web engineer at iToll in Tehran. His work spans clinical software, search for children and tools for reviewing code written by agents.",
 	url: "https://thatssoheil.website",
 	ogImage: "/opengraph-image",
 	ogImageAlt: `Soheil Fakour, ${ROLE_PROSE}. ${TAGLINE}`,
@@ -28,7 +28,7 @@ export const SITE = {
 /** All navigable sections — order matters for scroll tracking and homepage render order. */
 export const SECTIONS = [
 	{ id: "hero", label: "Hero" },
-	{ id: "manifesto", label: "Manifesto" },
+	{ id: "manifesto", label: "About" },
 	{ id: "connect", label: "Connect" },
 ] as const;
 
