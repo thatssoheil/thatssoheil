@@ -1,14 +1,14 @@
 # Soheil Fakour
 
-I’m a frontend engineer at [iToll](https://itoll.com/) in Tehran. I work on the web app drivers use to pay tolls, check fines and renew insurance. iToll has [over eight million registered users](https://itoll.com/annual-report-of-itoll-1404) in Iran.
+I’m a web engineer at [iToll](https://itoll.com/) in Tehran. I work on the web app drivers use to pay tolls, check fines and renew insurance. iToll has [over eight million registered users](https://itoll.com/annual-report-of-itoll-1404) in Iran.
 
 Before iToll, I was the only frontend engineer on an eight-person team at [Climic](https://thatssoheil.website/resume). We built an app that drafts clinical notes from conversations between doctors and patients. I kept recordings in sync across browser tabs and made sure the doctor’s last edit was saved before sign-off.
 
 ## What I’m building
 
-I build tools for reviewing code written by agents. Right now I’m working on the second pass. When an agent revises a patch, I want to see each review comment next to the change that addresses it and the evidence that it worked.
+I build tools for reviewing code written by agents. When an agent revises a patch, I track which objections the new version addresses, what evidence supports the fix and what’s still open.
 
-I used [Libforge](https://github.com/thatssoheil/libforge) to build [schemaflint](https://github.com/thatssoheil/schemaflint), a small JSON Schema validator. An independent review caught a bug in the date check. It accepted February 30 because it matched `YYYY-MM-DD`. [The fix](https://github.com/thatssoheil/schemaflint/commit/8df9a1a8d4fdf8a45cd179f3982250eba815c87f) includes a regression test for that date.
+You can see one such review in [schemaflint](https://github.com/thatssoheil/schemaflint), a small JSON Schema validator I started with [Libforge](https://github.com/thatssoheil/libforge). The first version accepted February 30 because it matched `YYYY-MM-DD`. [The second review led to a fix](https://github.com/thatssoheil/schemaflint/commit/8df9a1a8d4fdf8a45cd179f3982250eba815c87f) that checks the calendar and a regression test for that exact date.
 
 ## Selected contributions
 

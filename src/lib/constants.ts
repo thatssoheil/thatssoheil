@@ -19,7 +19,7 @@ export const SITE = {
 	name: "Soheil Fakour",
 	title: `Soheil Fakour - ${TAGLINE}`,
 	description:
-		"Soheil Fakour is a web engineer at iToll in Tehran. His work spans clinical software, search for children and tools for reviewing code written by agents.",
+		`Soheil Fakour, ${ROLE_PROSE} in Tehran. Web engineer at iToll, previously at Climic and MCI. He builds tools for reviewing code written by agents.`,
 	url: "https://thatssoheil.website",
 	ogImage: "/opengraph-image",
 	ogImageAlt: `Soheil Fakour, ${ROLE_PROSE}. ${TAGLINE}`,

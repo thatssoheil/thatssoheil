@@ -154,6 +154,7 @@ export function CommandMenu() {
 										<Command.Item
 											key={s.id}
 											value={`section ${s.label}`}
+											keywords={[s.id]}
 											onSelect={() => goToSection(s.id)}
 											className={ITEM_CLASS}
 										>

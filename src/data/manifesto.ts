@@ -1,11 +1,13 @@
+import { LOCATION } from "@/lib/constants";
+
 export const MANIFESTO = {
-	label: "Tehran, Iran",
+	label: LOCATION,
 	heading: "About me",
 	subheading: "I’m Soheil, a web engineer at iToll. I’ve been building software since 2019.",
 	paragraphs: [
-		"I started out writing backend code to keep hotel availability in sync with travel agencies. A year later I switched to frontend. I wanted to be closer to the people using what I built.",
+		"My first job was writing backend code to keep hotel availability in sync with travel agencies. I got into frontend through WordPress projects and later built email and print templates for real estate agents.",
 		"At MCI, I built the web interface for Daani, a search engine for children. Later, at Climic, I was the only frontend engineer on a team building software for doctors.",
-		"One page at Climic could make more than a hundred requests to display a list of 50 patients. I changed it to fetch the list a page at a time and load a patient’s history only when a doctor opened their record. That brought the initial load down to two or three requests.",
-		"Lately I’ve been building tools to review the work I give to coding agents. I like being able to try an idea in the product before deciding whether to keep it. This site used to have a chatbot you could ask about my work. I took it out.",
+		"Displaying a list of 50 patients could take more than a hundred requests. I changed the way we fetched the list so the browser only asked for a patient’s history when a doctor opened their record. Two or three requests were enough for the list itself.",
+		"These days I’m building tools that help me review a change against the original request. I want coding agents to catch more of the mistakes I know how to describe, so I can spend more time using the product and deciding what’s worth keeping.",
 	],
 } as const;
